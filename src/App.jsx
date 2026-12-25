@@ -45,6 +45,7 @@ export default function App() {
     localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
     document.documentElement.style.setProperty('--accent-color', settings.accent);
     document.documentElement.style.setProperty('--accent-dark', settings.accent);
+    document.documentElement.style.setProperty('--text-main', settings.accent);
     document.documentElement.style.setProperty('--font-app', settings.font === 'Serif' ? 'Georgia, serif' : settings.font === 'Mono' ? 'ui-monospace, monospace' : 'Inter, sans-serif');
     document.documentElement.classList.toggle('dark-mode', settings.dark);
   }, [settings]);
