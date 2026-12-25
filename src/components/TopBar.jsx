@@ -34,7 +34,7 @@ export default function TopBar({ searchQuery, setSearchQuery, onOpenNewTask, onS
           <button className={mode === 'simple' ? 'active' : ''} onClick={() => setMode('simple')} aria-pressed={mode === 'simple'}><LayoutList size={13} /> Simple</button>
           <button className={mode === 'planner' ? 'active' : ''} onClick={() => setMode('planner')} aria-pressed={mode === 'planner'}><CalendarDays size={13} /> Planner</button>
         </div>
-        <button className="btn-secondary ai-btn" onClick={onSuggest}><Sparkles size={14} /> Suggest with AI</button>
+        {mode !== 'simple' && <button className="btn-secondary ai-btn" onClick={onSuggest}><Sparkles size={14} /> Suggest with AI</button>}
         <button className="btn-secondary share-btn" onClick={onShare} title="Share task list"><Share2 size={14} /> Share{shareStatus && <span className="share-status">{shareStatus}</span>}</button>
         <button className="btn-primary" onClick={onOpenNewTask}>
           <Plus size={15} />
