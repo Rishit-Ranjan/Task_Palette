@@ -1069,7 +1069,24 @@ body {
   padding: 0 2px;
 }
 .suggestion-note { font-size: 11px; color: var(--tag-finance-text); }
-.settings-trigger { width: 30px; height: 30px; border: 1px solid var(--border); border-radius: 7px; background: var(--bg-card); display: grid; place-items: center; }
+.notification-trigger,
+.settings-trigger {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--bg-card);
+  display: grid;
+  place-items: center;
+  transition: color .15s ease, background-color .15s ease, border-color .15s ease;
+}
+
+.notification-trigger:hover,
+.settings-trigger:hover {
+  color: var(--text-main);
+  background: var(--bg-muted);
+  border-color: var(--border);
+}
 .settings-popover {
   position: absolute;
   top: 46px;

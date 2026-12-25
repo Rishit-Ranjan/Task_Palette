@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Search, Plus, TrendingUp, Sparkles, Palette, X, LayoutList, CalendarDays, Share2 } from 'lucide-react';
+import { Search, Plus, TrendingUp, Sparkles, Palette, X, LayoutList, CalendarDays, Share2, Bell } from 'lucide-react';
 
 export default function TopBar({ searchQuery, setSearchQuery, onOpenNewTask, onSuggest, onShare, shareStatus, settings, setSettings, mode, setMode }) {
   const [open, setOpen] = useState(false);
@@ -35,6 +35,9 @@ export default function TopBar({ searchQuery, setSearchQuery, onOpenNewTask, onS
         <button className="btn-primary" onClick={onOpenNewTask}>
           <Plus size={15} />
           New Task
+        </button>
+        <button type="button" className="icon-btn notification-trigger" aria-label="Notifications" title="Notifications">
+          <Bell size={16} />
         </button>
         <button className="icon-btn settings-trigger" aria-label="Appearance settings" onClick={() => setOpen(!open)}><Palette size={17} /></button>
         {open && <div className="settings-popover">
