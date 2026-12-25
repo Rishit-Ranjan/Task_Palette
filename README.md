@@ -2,7 +2,7 @@
 
 Task Palette is a focused, browser-based task planner built with React and Vite. It combines a backlog, weekly schedule, daily timeline, and lightweight analytics in one workspace so you can capture tasks quickly and organize them when you are ready.
 
-<img width="900" height="600" alt="image" src="https://github.com/user-attachments/assets/8896222e-34a0-404a-a87c-7bfcb7e3c815" />
+<img width="900" height="500" alt="image" src="https://github.com/user-attachments/assets/8896222e-34a0-404a-a87c-7bfcb7e3c815" />
 
 
 ## Features
