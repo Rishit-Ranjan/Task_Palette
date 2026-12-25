@@ -681,12 +681,12 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 8px;
   font-size: 12px;
   font-weight: 600;
 }
 
 .calendar-view-btn {
-  align-self: flex-start;
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -697,6 +697,15 @@ body {
   color: var(--text-muted);
   font-size: 10.5px;
   cursor: pointer;
+}
+
+.timeline-sub .calendar-view-btn {
+  order: 2;
+  margin-left: auto;
+}
+
+.timeline-sub > span {
+  order: 1;
 }
 
 .calendar-view-btn:hover {
@@ -1293,7 +1302,15 @@ body {
 .calendar-day-tasks { padding: 12px 16px; display: flex; flex-wrap: wrap; align-content: center; gap: 8px; }
 .calendar-task { padding: 7px 10px; border: 1px solid var(--border); border-radius: 5px; color: var(--text-main); font-size: 12px; background: var(--surface); }
 .calendar-task.completed { color: var(--text-muted); text-decoration: line-through; }
-.calendar-empty { margin: 0; min-height: 230px; }
+.calendar-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  min-height: 230px;
+}
 .form-hint { color: var(--text-muted); font-size: 11px; }
 
 /* Simple mode */

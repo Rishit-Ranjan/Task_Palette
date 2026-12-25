@@ -28,10 +28,10 @@ export default function DailyTimeline({ tasks, isCollapsed, onToggleCollapse, on
         </button>
       </div>
       <div className="panel-content">
-      <button type="button" className="calendar-view-btn" onClick={onOpenCalendar}>
-        <Calendar size={11} /> Calendar View
-      </button>
       <div className="timeline-sub">
+        <button type="button" className="calendar-view-btn" onClick={onOpenCalendar}>
+          <Calendar size={11} /> Calendar View
+        </button>
         <span>Today · {dateLabel}</span>
       </div>
 
