@@ -226,6 +226,7 @@ export default function App() {
   return (
     <div className="app-shell">
       <TopBar
+        tasks={tasks}
         searchQuery={searchQuery}
         setSearchQuery={setSearchQuery}
         onOpenNewTask={openCreateTask}

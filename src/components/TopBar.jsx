@@ -1,8 +1,12 @@
 import { useState } from 'react';
-import { Search, Plus, TrendingUp, Sparkles, Palette, X, LayoutList, CalendarDays, Share2, Bell } from 'lucide-react';
+import { Search, Plus, TrendingUp, Sparkles, Palette, X, LayoutList, CalendarDays, Share2, Bell, CheckCircle2, ListTodo } from 'lucide-react';
 
-export default function TopBar({ searchQuery, setSearchQuery, onOpenNewTask, onSuggest, onShare, shareStatus, settings, setSettings, mode, setMode }) {
+export default function TopBar({ searchQuery, setSearchQuery, onOpenNewTask, onSuggest, onShare, shareStatus, settings, setSettings, mode, setMode, tasks }) {
   const [open, setOpen] = useState(false);
+  const [notificationsOpen, setNotificationsOpen] = useState(false);
+  const pendingCount = tasks.filter((task) => !task.completed).length;
+  const completedCount = tasks.filter((task) => task.completed).length;
+  const backlogCount = tasks.filter((task) => task.day === 'backlog' && !task.completed).length;
   return (
     <header className="topbar">
       <div className="brand">
@@ -36,9 +40,28 @@ export default function TopBar({ searchQuery, setSearchQuery, onOpenNewTask, onS
           <Plus size={15} />
           New Task
         </button>
-        <button type="button" className="icon-btn notification-trigger" aria-label="Notifications" title="Notifications">
+        <button type="button" className={`icon-btn notification-trigger ${notificationsOpen ? 'active' : ''}`} aria-label="Notifications" aria-expanded={notificationsOpen} title="Notifications" onClick={() => setNotificationsOpen((isOpen) => !isOpen)}>
           <Bell size={16} />
         </button>
+        {notificationsOpen && <div className="notifications-popover">
+          <div className="notifications-heading">
+            <span>Notifications</span>
+            <button type="button" className="icon-btn" aria-label="Close notifications" onClick={() => setNotificationsOpen(false)}><X size={15} /></button>
+          </div>
+          {tasks.length === 0 ? (
+            <div className="notification-empty">
+              <Bell size={18} />
+              <strong>You're all caught up</strong>
+              <span>Add a task to start receiving updates.</span>
+            </div>
+          ) : (
+            <div className="notification-list">
+              <div className="notification-item"><ListTodo size={15} /><span><strong>{pendingCount}</strong> open {pendingCount === 1 ? 'task' : 'tasks'} in your workspace.</span></div>
+              {backlogCount > 0 && <div className="notification-item"><Bell size={15} /><span><strong>{backlogCount}</strong> {backlogCount === 1 ? 'task is' : 'tasks are'} waiting in your backlog.</span></div>}
+              {completedCount > 0 && <div className="notification-item"><CheckCircle2 size={15} /><span><strong>{completedCount}</strong> {completedCount === 1 ? 'task is' : 'tasks are'} completed.</span></div>}
+            </div>
+          )}
+        </div>}
         <button className="icon-btn settings-trigger" aria-label="Appearance settings" onClick={() => setOpen(!open)}><Palette size={17} /></button>
         {open && <div className="settings-popover">
           <div className="settings-heading"><span>Appearance</span><button className="icon-btn" onClick={() => setOpen(false)}><X size={15} /></button></div>
