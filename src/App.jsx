@@ -5,6 +5,7 @@ import WeeklyBoard from './components/WeeklyBoard';
 import DailyTimeline from './components/DailyTimeline';
 import NewTaskModal from './components/NewTaskModal';
 import SimpleMode from './components/SimpleMode';
+import AiPlanModal from './components/AiPlanModal';
 
 const STORAGE_KEY = 'task_palette_tasks_v1';
 const LEGACY_STORAGE_KEY = 'tempo_tasks_v1';
@@ -25,6 +26,7 @@ export default function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const [activeTab, setActiveTab] = useState('weekly');
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isAiPlanOpen, setIsAiPlanOpen] = useState(false);
   const [editingTask, setEditingTask] = useState(null);
   const [mode, setMode] = useState(() => localStorage.getItem(MODE_KEY) || 'planner');
   const [isBacklogCollapsed, setIsBacklogCollapsed] = useState(false);
@@ -82,7 +84,23 @@ export default function App() {
     setEditingTask(null);
   };
 
-  const suggestTask = openCreateTask;
+  const suggestTask = () => setIsAiPlanOpen(true);
+
+  const handleCreatePlan = (plan) => {
+    const plannedTasks = plan.map((task) => ({
+      id: crypto.randomUUID(),
+      title: task.title,
+      description: '',
+      day: 'backlog',
+      completed: false,
+      tags: task.tags || ['planning'],
+      priority: task.priority || 'medium',
+      duration: task.duration || 'none',
+      subtasks: '0/1',
+      pinned: false,
+    }));
+    setTasks((prev) => [...plannedTasks, ...prev]);
+  };
 
   const handleShare = async () => {
     const summary = tasks.length
@@ -307,6 +325,11 @@ export default function App() {
         onEdit={handleEditTask}
         task={editingTask}
         tasks={tasks}
+      />
+      <AiPlanModal
+        isOpen={isAiPlanOpen}
+        onClose={() => setIsAiPlanOpen(false)}
+        onCreatePlan={handleCreatePlan}
       />
     </div>
   );
