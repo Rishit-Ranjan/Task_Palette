@@ -14,14 +14,6 @@ Task Palette is a focused, browser-based task planner built with React and Vite.
 - Share or copy a text summary of the current task list.
 - Persist tasks and preferences in browser `localStorage`; no account or backend is required.
 
-## Tech stack
-
-- React 19
-- Vite 8
-- JavaScript (ES modules)
-- Lucide React for icons
-- ESLint for code quality
-
 ## Getting started
 
 ### Prerequisites
