@@ -66,7 +66,7 @@ export default function TopBar({ searchQuery, setSearchQuery, onOpenNewTask, onS
         {open && <div className="settings-popover">
           <div className="settings-heading"><span>Appearance</span><button className="icon-btn" onClick={() => setOpen(false)}><X size={15} /></button></div>
           <label>Font Family<select value={settings.font} onChange={(e) => setSettings({ ...settings, font: e.target.value })}><option>Inter</option><option>Serif</option><option>Mono</option></select></label>
-          <label>Text Color<div className="accent-swatches">{['#282828', '#7b5cff', '#2c6a87', '#b45b48'].map((color) => <button key={color} aria-label={`Set text color to ${color}`} className={settings.accent === color ? 'selected' : ''} style={{ background: color }} onClick={() => setSettings({ ...settings, accent: color })} />)}</div></label>
+          <label>Text Color<div className="accent-swatches">{['#282828', '#7b5cff', '#2c6a87', '#b45b48'].map((color) => <button key={color} aria-label={`Set text color to ${color}`} className={settings.accent === color ? 'selected' : ''} style={{ background: settings.dark && color === '#282828' ? '#ffffff' : color }} onClick={() => setSettings({ ...settings, accent: color })} />)}</div></label>
           <label className="toggle-row">Dark Mode<input type="checkbox" checked={settings.dark} onChange={(e) => setSettings({ ...settings, dark: e.target.checked })} /></label>
         </div>}
       </div>
