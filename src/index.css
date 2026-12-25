@@ -4,7 +4,7 @@
   --bg-card: #ffffff;
   --bg-muted: #f0ede6;
   --border: #e6e2d8;
-  --text-main: #232220;
+  --text-main: var(--accent-color);
   --text-muted: #78746c;
   --accent-dark: #282828;
   --accent-color: #282828;
@@ -1371,14 +1371,14 @@ textarea {
 .simple-task-list .task-card { padding: 14px; }
 
 .dark-mode {
-  --bg-app: #17202a;
-  --bg-surface: #1d2936;
-  --bg-card: #243343;
-  --bg-muted: #304255;
-  --border: #3b4d60;
-  --text-main: #edf2f7;
-  --text-muted: #9aabba;
-  --accent-dark: color-mix(in srgb, var(--accent-color) 65%, white);
+  --bg-app: #111315;
+  --bg-surface: #17191c;
+  --bg-card: #1d2024;
+  --bg-muted: #25282d;
+  --border: #34383e;
+  --text-main: color-mix(in srgb, var(--accent-color) 35%, white);
+  --text-muted: #b0b5bd;
+  --accent-dark: color-mix(in srgb, var(--accent-color) 55%, white);
 }
 .dark-mode body { background: var(--bg-app); }
 
