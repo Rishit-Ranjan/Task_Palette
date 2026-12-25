@@ -685,6 +685,25 @@ body {
   font-weight: 600;
 }
 
+.calendar-view-btn {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-card);
+  color: var(--text-muted);
+  font-size: 10.5px;
+  cursor: pointer;
+}
+
+.calendar-view-btn:hover {
+  color: var(--text-main);
+  background: var(--bg-muted);
+}
+
 .timeline-grid {
   position: relative;
   height: 560px;

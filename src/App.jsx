@@ -314,6 +314,7 @@ export default function App() {
           tasks={tasks}
           isCollapsed={isTimelineCollapsed}
           onToggleCollapse={() => setIsTimelineCollapsed((collapsed) => !collapsed)}
+          onOpenCalendar={() => setActiveTab('calendar')}
         />
       </div>}
 

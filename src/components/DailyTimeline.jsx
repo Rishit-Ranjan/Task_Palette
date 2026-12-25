@@ -1,10 +1,12 @@
+import { Calendar, ChevronLeft, ChevronRight } from 'lucide-react';
+
 const HOURS = [
   '8:00 AM', '9:00 AM', '10:00 AM', '11:00 AM',
   '12:00 PM', '1:00 PM', '2:00 PM', '3:00 PM',
   '4:00 PM', '5:00 PM', '6:00 PM',
 ];
 
-export default function DailyTimeline({ tasks, isCollapsed, onToggleCollapse }) {
+export default function DailyTimeline({ tasks, isCollapsed, onToggleCollapse, onOpenCalendar }) {
   const today = new Date();
   const dateLabel = today.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
   const todayId = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'][today.getDay()];
@@ -26,6 +28,9 @@ export default function DailyTimeline({ tasks, isCollapsed, onToggleCollapse }) 
         </button>
       </div>
       <div className="panel-content">
+      <button type="button" className="calendar-view-btn" onClick={onOpenCalendar}>
+        <Calendar size={11} /> Calendar View
+      </button>
       <div className="timeline-sub">
         <span>Today · {dateLabel}</span>
       </div>
@@ -56,5 +61,4 @@ export default function DailyTimeline({ tasks, isCollapsed, onToggleCollapse }) 
     </aside>
   );
 }
-import { ChevronLeft, ChevronRight } from 'lucide-react';
 
