@@ -1393,8 +1393,16 @@ body {
   .mode-toggle button svg { width: 15px; height: 15px; }
   .ai-btn { font-size: 0; padding: 8px; }
   .ai-btn svg { width: 15px; height: 15px; }
-  .mode-toggle button { padding: 6px 7px; }
-  .mode-toggle button svg { display: none; }
+  .mode-toggle button {
+    gap: 5px;
+    padding: 6px 8px;
+    font-size: 11.5px;
+  }
+  .mode-toggle button svg {
+    display: block;
+    width: 14px;
+    height: 14px;
+  }
   .workspace { display: block; overflow: visible; }
   .backlog-sidebar { border-right: 0; border-bottom: 1px solid var(--border); max-height: 290px; }
   .sidebar-resize-handle { display: none; }
