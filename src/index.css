@@ -986,6 +986,10 @@ body {
   resize: vertical;
 }
 
+.custom-duration-field {
+  margin-top: -4px;
+}
+
 .form-row {
   display: grid;
   grid-template-columns: 1.4fr 1fr 1fr;

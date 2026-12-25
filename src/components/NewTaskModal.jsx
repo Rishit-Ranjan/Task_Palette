@@ -2,12 +2,16 @@ import { useState } from 'react';
 import { X } from 'lucide-react';
 import { getWeekDays } from '../data/initialData';
 
+const presetDurations = ['none', '15m', '30m', '45m', '1h', '1h 30m', '2h'];
+
 export default function NewTaskModal({ isOpen, onClose, onCreate, onEdit, task, tasks }) {
   const [title, setTitle] = useState(task?.title || '');
   const [description, setDescription] = useState(task?.description || '');
   const [day, setDay] = useState(task?.day || 'backlog');
   const [priority, setPriority] = useState(task?.priority || 'medium');
-  const [duration, setDuration] = useState(task?.duration || '45m');
+  const initialDuration = task?.duration || '45m';
+  const [duration, setDuration] = useState(presetDurations.includes(initialDuration) ? initialDuration : 'custom');
+  const [customDuration, setCustomDuration] = useState(presetDurations.includes(initialDuration) ? '' : initialDuration);
   const [selectedTags, setSelectedTags] = useState(task?.tags || []);
   const days = getWeekDays();
   const availableTags = [...new Set(tasks.flatMap((task) => task.tags || []))].sort();
@@ -29,7 +33,7 @@ export default function NewTaskModal({ isOpen, onClose, onCreate, onEdit, task, 
       day,
       tags: selectedTags,
       priority,
-      duration,
+      duration: duration === 'custom' ? customDuration.trim() || 'none' : duration,
     };
 
     if (task) {
@@ -47,6 +51,7 @@ export default function NewTaskModal({ isOpen, onClose, onCreate, onEdit, task, 
     setDay('backlog');
     setPriority('medium');
     setDuration('45m');
+    setCustomDuration('');
     setSelectedTags([]);
     onClose();
   };
@@ -107,15 +112,30 @@ export default function NewTaskModal({ isOpen, onClose, onCreate, onEdit, task, 
             <label className="form-field">
               <span>Duration</span>
               <select value={duration} onChange={(e) => setDuration(e.target.value)}>
+                <option value="none">None</option>
                 <option value="15m">15m</option>
                 <option value="30m">30m</option>
                 <option value="45m">45m</option>
                 <option value="1h">1h</option>
                 <option value="1h 30m">1h 30m</option>
                 <option value="2h">2h</option>
+                <option value="custom">Custom</option>
               </select>
             </label>
           </div>
+
+          {duration === 'custom' && (
+            <label className="form-field custom-duration-field">
+              <span>Custom Duration</span>
+              <input
+                type="text"
+                value={customDuration}
+                onChange={(e) => setCustomDuration(e.target.value)}
+                placeholder="e.g. 2h 15m"
+                aria-label="Custom task duration"
+              />
+            </label>
+          )}
 
           <div className="form-field">
             <span>Tags</span>
