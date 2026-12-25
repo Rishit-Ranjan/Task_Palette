@@ -69,6 +69,7 @@ export default function BacklogSidebar({
           ref={inputRef}
           type="text"
           aria-label="Add a task"
+          placeholder="+ Quick Add"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
         />

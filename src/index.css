@@ -287,6 +287,12 @@ body {
   min-width: 0;
 }
 
+.backlog-sidebar .panel-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
 .backlog-sidebar.is-collapsed,
 .timeline-panel.is-collapsed {
   padding: 16px 5px;
@@ -335,9 +341,15 @@ body {
   background: transparent;
 }
 
+.quick-add input::placeholder,
+.simple-quick-add input::placeholder {
+  color: var(--text-muted);
+  opacity: .85;
+}
+
 .backlog-filters {
   display: flex;
-  gap: 10px;
+  gap: 12px;
   font-size: 11.5px;
   color: var(--text-muted);
 }

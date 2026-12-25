@@ -36,7 +36,7 @@ export default function SimpleMode({ tasks, onAddTask, onOpenNewTask, onToggle, 
         </div>
         <form className="simple-quick-add" onSubmit={handleSubmit}>
           <Plus size={16} color="#78746c" />
-          <input ref={inputRef} value={title} onChange={(event) => setTitle(event.target.value)} aria-label="Add a task to your task list" />
+          <input ref={inputRef} value={title} onChange={(event) => setTitle(event.target.value)} aria-label="Add a task to your task list" placeholder="+ Quick Add" />
           <button className="btn-primary" type="submit">Add task</button>
         </form>
         <div className="simple-filters" aria-label="Task list filters">
